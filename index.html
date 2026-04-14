@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bela e a Fera: Sua História</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #2c1a1a;
+            color: #f4e4bc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #game-container {
+            background-color: #3d2b2b;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            max-width: 600px;
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+
+        h1 { color: #d4af37; }
+
+        #text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 100px;
+        }
+
+        .btn-container {
+            display: grid;
+            gap: 10px;
+        }
+
+        button {
+            background-color: #d4af37;
+            color: #2c1a1a;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #f4e4bc;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id-="game-container">
+        <h1>A Bela e a Fera</h1>
+        <div id="text">A história começa com você...</div>
+        <div id="buttons" class="btn-container"></div>
+    </div>
+
+    <script>
+        const textElement = document.getElementById('text');
+        const buttonContainer = document.getElementById('buttons');
+
+        // Estrutura da história
+        const storyNodes = {
+            start: {
+                text: "Seu pai está preso no castelo de uma Fera assustadora. O que você faz?",
+                options: [
+                    { text: "Oferecer-se para ficar no lugar dele", nextNode: 'troca' },
+                    { text: "Tentar invadir o castelo à noite para resgatá-lo", nextNode: 'invasao' }
+                ]
+            },
+            troca: {
+                text: "A Fera aceita a troca. Você agora vive no castelo. Um dia, ela te convida para jantar. Como você reage?",
+                options: [
+                    { text: "Aceitar com gentileza", nextNode: 'jantar_bom' },
+                    { text: "Recusar e ficar no quarto", nextNode: 'quarto' }
+                ]
+            },
+            invasao: {
+                text: "Você tenta entrar escondida, mas os lobos da floresta te cercam! A Fera aparece e te salva, mas fica ferida.",
+                options: [
+                    { text: "Cuidar das feridas da Fera", nextNode: 'cuidar' },
+                    { text: "Aproveitar o caos para fugir", nextNode: 'fuga' }
+                ]
+            },
+            jantar_bom: {
+                text: "O jantar é mágico. Vocês descobrem que amam livros. A maldição começa a enfraquecer pelo poder da amizade!",
+                options: [
+                    { text: "Recomeçar a história", nextNode: 'start' }
+                ]
+            },
+            quarto: {
+                text: "A Fera fica furiosa e ruge, mas depois fica triste. Você encontra a Rosa Encantada no corredor. O que faz?",
+                options: [
+                    { text: "Tocar na Rosa", nextNode: 'perigo' },
+                    { text: "Apenas observar", nextNode: 'observar' }
+                ]
+            },
+            cuidar: {
+                text: "Ao cuidar dela, você vê humanidade nos olhos da Fera. Um vínculo nasce aqui.",
+                options: [
+                    { text: "Recomeçar", nextNode: 'start' }
+                ]
+            },
+            fuga: {
+                text: "Você foge, mas o peso da culpa é grande. Seu pai nunca se recuperou da tristeza. Fim triste.",
+                options: [
+                    { text: "Tentar um destino melhor", nextNode: 'start' }
+                ]
+            },
+            perigo: {
+                text: "A Fera te expulsa do castelo por tocar no que é proibido! A história termina aqui.",
+                options: [
+                    { text: "Tentar novamente", nextNode: 'start' }
+                ]
+            },
+            observar: {
+                text: "Você percebe as pétalas caindo e entende o segredo. Você decide ajudar a Fera a ser alguém melhor.",
+                options: [
+                    { text: "Recomeçar", nextNode: 'start' }
+                ]
+            }
+        };
+
+        function showNode(nodeIndex) {
+            const node = storyNodes[nodeIndex];
+            textElement.innerText = node.text;
+
+            // Limpa os botões antigos
+            while (buttonContainer.firstChild) {
+                buttonContainer.removeChild(buttonContainer.firstChild);
+            }
+
+            // Cria os novos botões
+            node.options.forEach(option => {
+                const button = document.createElement('button');
+                button.innerText = option.text;
+                button.onclick = () => showNode(option.nextNode);
+                buttonContainer.appendChild(button);
+            });
+        }
+
+        // Inicia o jogo
+        showNode('start');
+    </script>
+</body>
+</html>
